@@ -107,7 +107,11 @@ export function PathsPage({ route }: { route: Route }) {
           </div>
 
           {res.paths.length === 0 ? (
-            <Empty>No temporally consistent path from this entity reaches the selected target(s) within {res.max_hops} hops.</Empty>
+            <Empty>
+              No time-consistent path found within {res.max_hops} {res.max_hops === 1 ? "hop" : "hops"}.
+              {res.structural_shortest_path && res.structural_shortest_path.hops > res.max_hops &&
+                ` The shortest connection needs ${res.structural_shortest_path.hops} hops. Increase Max hops and search again.`}
+            </Empty>
           ) : (
             <div className="grid gap-4 xl:grid-cols-[400px_1fr]">
               <Panel title={<span className="flex items-center gap-2"><GitBranch size={14} /> Ranked hypotheses</span>} bodyClass="p-0">
@@ -189,11 +193,9 @@ export function PathsPage({ route }: { route: Route }) {
             </div>
           )}
 
-          <div className="grid gap-4 lg:grid-cols-2">
-            <Panel title={<span className="flex items-center gap-2"><Ban size={14} className="text-mod" /> Rejected: temporally impossible</span>}>
-              {res.rejected_temporally_impossible.length === 0 ? (
-                <p className="text-sm text-ink-400">No structural path to a target was rejected for time ordering.</p>
-              ) : (
+          <div className={res.rejected_temporally_impossible.length > 0 ? "grid gap-4 lg:grid-cols-2" : ""}>
+            {res.rejected_temporally_impossible.length > 0 && (
+              <Panel title={<span className="flex items-center gap-2"><Ban size={14} className="text-mod" /> Rejected: temporally impossible</span>}>
                 <ul className="space-y-3">
                   {res.rejected_temporally_impossible.map((r, i) => (
                     <li key={i} className="rounded border border-ink-700 bg-ink-850 p-2.5">
@@ -202,12 +204,11 @@ export function PathsPage({ route }: { route: Route }) {
                     </li>
                   ))}
                 </ul>
-              )}
-              <p className="mt-3 text-[11px] text-ink-400">These routes exist in the graph, but the evidence shows the later step happened before the earlier one could have enabled it, so they are not reported as attack sequences.</p>
-            </Panel>
+              </Panel>
+            )}
             <Panel title="Connectivity-only shortest path (time ignored)">
               {!res.structural_shortest_path ? (
-                <p className="text-sm text-ink-400">Shown when a single target is selected.</p>
+                <p className="text-sm text-ink-400">{res.targets.length === 1 ? "No directed connection found with the selected relationships." : "Select a single target to see its shortest connection."}</p>
               ) : (
                 <div className="space-y-2">
                   <PathChain nodes={res.structural_shortest_path.nodes} />

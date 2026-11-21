@@ -76,6 +76,19 @@ def test_path_explorer_finds_and_explains(server, page):
     page.get_by_role("button", name="Close inspector").click()
 
 
+def test_path_explorer_distinguishes_hop_limit_from_rejected_routes(server, page):
+    query = server + "/#/paths?source=user%3Asameer&target=database%3AFINANCE-DB"
+    page.goto(query + "&hops=5")
+    page.get_by_text("Hypothesis #1: chronological evidence", exact=True).wait_for()
+    page.goto(query + "&hops=1")
+    page.get_by_text("Increase Max hops and search again.", exact=False).wait_for()
+    assert page.get_by_text("Rejected: temporally impossible", exact=True).count() == 0
+    page.locator("select").select_option("5")
+    page.get_by_role("button", name="Find paths").click()
+    page.get_by_text("Hypothesis #1: chronological evidence", exact=True).wait_for()
+    assert page.get_by_text("Rejected: temporally impossible", exact=True).is_visible()
+
+
 def test_blast_radius_hop_slider_updates(server, page):
     page.goto(server + "/#/blast?entity=user%3Asameer&hops=1&mode=temporal")
     page.wait_for_selector("text=Critical exposure")

@@ -96,7 +96,7 @@ export default function App() {
               {page.id === "overview" && <Overview />}
               {page.id === "live" && <LivePage />}
               {page.id === "graph" && <GraphPage key={route.params.get("focus") || "all"} route={route} />}
-              {page.id === "paths" && <PathsPage key={route.params.get("source") || "none"} route={route} />}
+              {page.id === "paths" && <PathsPage key={route.params.toString()} route={route} />}
               {page.id === "blast" && <BlastPage key={route.params.get("entity") || "none"} route={route} />}
               {page.id === "incidents" && <IncidentsPage route={route} />}
               {page.id === "evidence" && <EvidencePage />}
