@@ -1,0 +1,18 @@
+# Render blueprint (New -> Blueprint -> this repository). Public, read-only demo of AttackGraph Lens.
+services:
+  - type: web
+    name: attackgraph-lens
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: AGL_PUBLIC_READONLY
+        value: "1"
+      - key: AGL_ENABLE_DOCS
+        value: "0"
+      - key: AGL_FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: AGL_RATE_LIMIT_PER_MIN
+        value: "300"
+      - key: AGL_SECURITY_CONTACT
+        sync: false   # e.g. mailto:your-team@example.com
