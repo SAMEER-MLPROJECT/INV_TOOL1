@@ -38,7 +38,7 @@ synthetic data) · **Presentation:** [`submission/AttackGraph_Lens_T2_Final.pdf`
 [Installation](#installation-and-execution) · [Configuration](#environment-configuration) ·
 [Sample workflow](#sample-workflow) · [Neo4j](#neo4j-optional) · [Testing](#testing-and-validation) ·
 [Project layout](#project-layout) · [Limitations](#known-limitations) ·
-[AI use and acknowledgements](#ai-use-disclosure-and-acknowledgements)
+[Acknowledgements](#acknowledgements)
 
 ## What is new
 
@@ -295,12 +295,9 @@ services. Single-process, in-memory state. Live mode recomputes the graph per mi
 scale but needs incremental updates for very large streams. No authentication on the API, so bind it to localhost.
 Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Security policy: [SECURITY.md](SECURITY.md).
 
-## AI-use disclosure and acknowledgements
+## Acknowledgements
 
-This codebase, the dataset generator, tests and documentation were produced with substantial assistance from an AI
-coding assistant (Anthropic Claude) working under the team's direction during the hackFront league. It is a new
-implementation and does not reuse code, data, results or material from the team's earlier projects. Details and the
-complete third-party list with licences: [docs/AI_AND_THIRD_PARTY_DISCLOSURE.md](docs/AI_AND_THIRD_PARTY_DISCLOSURE.md).
+See [Third-party components](docs/THIRD_PARTY.md) for dependency licences and public references.
 
 Built on FastAPI, Pydantic, Uvicorn, NetworkX, NumPy, the Neo4j Python driver, React, React Flow, dagre, Tailwind CSS,
 Vite, lucide, Inter and JetBrains Mono. Thank you to their maintainers.

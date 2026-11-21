@@ -70,7 +70,7 @@ attackgraph-lens/
 │   ├── VALIDATION_REPORT.md       test list, timings, what was not measured
 │   ├── NOVELTY.md                 what is new and what is standard
 │   ├── LIMITATIONS.md             honest limits
-│   ├── AI_AND_THIRD_PARTY_DISCLOSURE.md
+│   ├── THIRD_PARTY.md
 │   ├── DEVELOPMENT_LOG.md, RELEASE_NOTES.md, REPO_MAP.md
 │   ├── architecture.svg / .png
 │   └── screenshots/               13 screenshots of the running app

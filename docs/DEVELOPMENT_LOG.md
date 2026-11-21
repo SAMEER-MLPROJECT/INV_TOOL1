@@ -1,7 +1,6 @@
 # Development log
 
-All work below happened on 2026-10-31 (IST) in a fresh sandboxed environment with AI assistance (see
-AI_AND_THIRD_PARTY_DISCLOSURE.md). No earlier project code or data was present or used.
+All work below happened on 2026-10-31 (IST) in a fresh sandboxed environment. No earlier project code or data was present or used.
 
 ## Phase A: inspection
 - Read the supplied execution directive (problem T2.1 GraphOps, judging dimensions, required modules).

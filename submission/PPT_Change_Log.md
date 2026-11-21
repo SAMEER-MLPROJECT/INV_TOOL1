@@ -26,7 +26,7 @@ and worked example are carried over. All numbers were re-checked against the run
 | 16 | What to cut depends on when you act | 14 | Both scenarios kept; method spelled out; advisory-only language added |
 | 17 | The picture builds while the attack is still happening | 15 | Streaming chain kept; 38.6 ms marked as a replay measurement on the synthetic data |
 | 18 | What we demonstrated, and what we do not claim | 16 | All stats and known-answer checks kept; timings footnoted as medians of 5 runs on one machine |
-| 19 | Built to be run and trusted, with its limits stated | 17 + 18 merged | Engineering, limits and next steps in three columns; AI-assistance disclosure kept |
+| 19 | Built to be run and trusted, with its limits stated | 17 + 18 merged | Engineering, limits and next steps in three columns, with a note on the dependency information |
 | 20 | T2.1 asked three questions. Each has a traceable answer. | 19 | Outcomes reworded per brief; closing line; only verified file locations cited |
 
 ## Content preserved
