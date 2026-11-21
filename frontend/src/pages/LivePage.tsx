@@ -1,3 +1,4 @@
+import { BlastAccountPicker } from "../components/BlastAccountPicker";
 import { useEffect, useState } from "react";
 import { Bell, Play, Radio, Square } from "lucide-react";
 import { EntityPicker } from "../components/EntityPicker";
@@ -19,9 +20,11 @@ export function LivePage() {
   const [status, setStatus] = useState<LiveStatus | null>(null);
   const [preset, setPreset] = useState(0);
   const [speed, setSpeed] = useState(PRESETS[0].speed);
-  const [watch, setWatch] = useState("user:sameer");
+  const [chosenEntity, setWatch] = useState("");
+  const { data: summary } = useAsync(api.summary, []);
+  const watch = chosenEntity || summary?.top_incident?.identities[0] || "";
   const [err, setErr] = useState<string | null>(null);
-  const blast = useAsync(() => api.blast(watch, 4, true, false), [watch]);
+  const blast = useAsync(() => watch ? api.blast(watch, 4, true, false) : Promise.resolve(null), [watch]);
 
   useEffect(() => {
     let alive = true;
@@ -43,7 +46,8 @@ export function LivePage() {
   const r = status?.replay;
   const u = status?.last_update && "events" in status.last_update ? status.last_update : null;
   const pct = r && r.total ? Math.round((100 * r.sent) / r.total) : 0;
-  const counts = blast.data?.summary.by_classification || {};
+  const radius = blast.data?.source === watch ? blast.data : null;
+  const counts = radius?.summary.by_classification || {};
 
   return (
     <div className="space-y-4">
@@ -93,15 +97,18 @@ export function LivePage() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.2fr_1fr]">
-        <Panel title="Live blast radius (time-respecting, 4 hops)" actions={<Button variant="ghost" onClick={() => go("blast", { entity: watch, hops: 4 })}>Open full view</Button>}>
-          <div className="mb-3 max-w-md"><EntityPicker value={watch} onChange={(v) => v && setWatch(v)} /></div>
+        <Panel title="Live blast radius (time-respecting, 4 hops)" actions={<Button variant="ghost" disabled={!watch} onClick={() => go("blast", { entity: watch, hops: 4 })}>Open full view</Button>}>
+          <div className="mb-3 grid items-end gap-3 md:grid-cols-2">
+            <BlastAccountPicker value={watch} onChange={setWatch} />
+            <Field label="Search any entity"><EntityPicker value={watch} onChange={setWatch} /></Field>
+          </div>
           {u?.top_incident && (
             <div className="mb-3 flex items-center gap-2 text-[13px]">
               <span className="text-ink-400">Top incident</span> <PriorityPill priority={u.top_incident.priority} score={u.top_incident.score} />
               <button className="truncate text-ink-100 hover:underline" onClick={() => go("incidents", { id: u.top_incident!.id })}>{u.top_incident.id} · {u.top_incident.title}</button>
             </div>
           )}
-          {blast.error ? <p className="text-sm text-ink-400">Waiting for {watch} to appear in the stream…</p> : (
+          {!watch ? <p className="text-sm text-ink-400">Choose an account or entity to watch.</p> : blast.error ? <p className="text-sm text-ink-400">Waiting for {watch} to appear in the stream…</p> : !radius ? <p className="text-sm text-ink-400">Calculating blast radius…</p> : (
             <>
               <div className="mb-3 grid grid-cols-4 gap-2">
                 {TIERS.map((t) => (
@@ -112,12 +119,12 @@ export function LivePage() {
                 ))}
               </div>
               <ul className="divide-y divide-ink-700 rounded border border-ink-700">
-                {(blast.data?.summary.critical_assets || []).map((a) => (
+                {(radius?.summary.critical_assets || []).map((a) => (
                   <li key={a.id} className="flex items-center gap-2 px-3 py-1.5 text-[13px]">
                     <EntityLink id={a.id} className="flex-1" /><span className="text-[11px] text-ink-400">hop {a.hop}</span><CritDots n={a.criticality} /><ClassPill c={a.classification} />
                   </li>
                 ))}
-                {!blast.data?.summary.critical_assets.length && <li className="px-3 py-2 text-[12px] text-ink-400">No critical asset reachable yet.</li>}
+                {!radius?.summary.critical_assets.length && <li className="px-3 py-2 text-[12px] text-ink-400">No critical asset reachable yet.</li>}
               </ul>
             </>
           )}

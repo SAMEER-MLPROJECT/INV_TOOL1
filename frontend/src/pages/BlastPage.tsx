@@ -1,3 +1,4 @@
+import { BlastAccountPicker } from "../components/BlastAccountPicker";
 import { useEffect, useMemo, useState } from "react";
 import { Radar } from "lucide-react";
 import { GrowthChart } from "../components/Charts";
@@ -27,22 +28,25 @@ export function BlastPage({ route }: { route: Route }) {
   const [since, setSince] = useState("");
   const [procs, setProcs] = useState<"show" | "hide">("hide");
   const [filter, setFilter] = useState<BlastClass | "">("");
-  const [res, setRes] = useState<BlastResult | null>(null);
+  const [result, setRes] = useState<BlastResult | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const res = result?.source === entity ? result : null;
 
   useEffect(() => {
     if (!entity) return;
     setParams("blast", { entity, hops, mode });
+    let active = true;
     const t = setTimeout(() => {
       setBusy(true);
       setErr(null);
       api.blast(entity, hops, mode === "temporal", true, since ? `${since}:00Z` : undefined)
-        .then(setRes)
-        .catch((e) => { setErr(e.message); setRes(null); })
-        .finally(() => setBusy(false));
+        .then((r) => { if (active) setRes(r); })
+        .catch((e) => { if (active) { setErr(e.message); setRes(null); } })
+        .finally(() => { if (active) setBusy(false); });
     }, 120);
-    return () => clearTimeout(t);
+    return () => { active = false; clearTimeout(t); };
   }, [entity, hops, mode, since, version]);
 
   const hideProcs = procs === "hide";
@@ -82,8 +86,11 @@ export function BlastPage({ route }: { route: Route }) {
   return (
     <div className="space-y-4">
       <Panel>
-        <div className="grid items-end gap-3 lg:grid-cols-[1.4fr_1.4fr_auto_1fr_auto]">
-          <Field label="Compromised (or suspected) entity"><EntityPicker id="blast-entity" value={entity} onChange={setEntity} placeholder="e.g. user:sameer" /></Field>
+        <div className="mb-3 grid items-end gap-3 md:grid-cols-2">
+          <BlastAccountPicker value={entity} onChange={setEntity} />
+          <Field label="Search any entity"><EntityPicker id="blast-entity" value={entity} onChange={setEntity} placeholder="Search accounts, hosts, or assets" /></Field>
+        </div>
+        <div className="grid items-end gap-3 lg:grid-cols-[1.4fr_auto_1fr_auto]">
           <Field label={`Hop limit: ${hops}`}>
             <input aria-label="Hop limit" type="range" min={1} max={8} value={hops} onChange={(e) => setHops(Number(e.target.value))} className="mt-2 w-full" />
           </Field>
@@ -112,6 +119,7 @@ export function BlastPage({ route }: { route: Route }) {
       {busy && !res && <Loading label="Calculating blast radius" />}
       {res && (
         <>
+          <h2 className="text-sm font-semibold">Blast radius for {res.source}</h2>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[repeat(4,1fr)_1.3fr]">
             {CLASSES.map((c) => (
               <button key={c} onClick={() => setFilter(filter === c ? "" : c)} title={res.class_definitions[c]}
@@ -135,7 +143,7 @@ export function BlastPage({ route }: { route: Route }) {
                 {canvas && canvas.nodes.length > 1 ? (
                   <GraphCanvas nodes={canvas.nodes} edges={canvas.edges} rootId={res.source} highlightEdges={canvas.suspicious} showEdgeLabels={canvas.nodes.length < 45} />
                 ) : (
-                  <Empty>Nothing reachable under these settings.</Empty>
+                  <Empty>{res.nodes.length ? "The current filters hide all reachable entities." : `No downstream entities reachable from ${res.source} under these settings.`}</Empty>
                 )}
               </div>
               <GraphLegend />

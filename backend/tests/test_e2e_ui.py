@@ -89,6 +89,20 @@ def test_path_explorer_distinguishes_hop_limit_from_rejected_routes(server, page
     assert page.get_by_text("Rejected: temporally impossible", exact=True).is_visible()
 
 
+def test_blast_radius_changes_account_from_overview_and_explorer(server, page):
+    page.goto(server + "/#/overview")
+    picker = page.get_by_role("combobox", name="Blast radius by account")
+    picker.select_option("user:svc_backup")
+    page.get_by_role("heading", name="Blast radius for user:svc_backup", exact=True).wait_for()
+    picker.select_option("user:a.verma")
+    page.get_by_role("heading", name="Blast radius for user:a.verma", exact=True).wait_for()
+    assert "entity=user%3Aa.verma" in page.url
+    page.goto(server + "/#/live")
+    picker.select_option("user:k.sethi")
+    page.get_by_role("button", name="Open full view").click()
+    page.get_by_role("heading", name="Blast radius for user:k.sethi", exact=True).wait_for()
+
+
 def test_blast_radius_hop_slider_updates(server, page):
     page.goto(server + "/#/blast?entity=user%3Asameer&hops=1&mode=temporal")
     page.wait_for_selector("text=Critical exposure")

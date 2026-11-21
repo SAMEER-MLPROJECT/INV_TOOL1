@@ -25,7 +25,7 @@ from ..graph.paths import PathError, PathQuery
 from ..ingest.loader import IngestError
 from ..ingest.normalize import NormalizationError, parse_timestamp
 from ..ingest.sources import ADAPTERS
-from ..models import TRAVERSABLE, RelType
+from ..models import TRAVERSABLE, EntityType, RelType
 from ..rules import RULES
 from ..workspace import Workspace
 
@@ -212,6 +212,10 @@ def create_app(ws: Workspace | None = None, load_sample: bool = True) -> FastAPI
         if mode == "replace":
             ws.reset()
         return {"files": ws.ingest(items)}
+
+    @app.get("/api/accounts")
+    def accounts() -> list[str]:
+        return sorted(e.id for e in ws.graph.entities.values() if e.type == EntityType.USER)
 
     @app.get("/api/entities")
     def entities(type: str | None = None, q: str | None = None, limit: int = Query(500, ge=1, le=5000)) -> list[dict]:

@@ -46,6 +46,17 @@ def test_read_only_public_mode(deploy):
     assert c.get("/api/docs").status_code == 404 and c.get("/api/openapi.json").status_code == 404
 
 
+def test_blast_radius_for_all_sample_accounts_in_public_mode(deploy):
+    client = TestClient(make(deploy, public_readonly=True))
+    accounts = client.get("/api/accounts").json()
+    assert accounts == sorted(row["id"] for row in client.get("/api/entities?type=user").json())
+    assert {"user:a.verma", "user:sameer", "user:svc_backup"} <= set(accounts)
+    for account in accounts:
+        result = client.get(f"/api/blast-radius/{account}")
+        assert result.status_code == 200
+        assert result.json()["source"] == account
+
+
 def test_rate_limit_and_body_limit(deploy):
     c = TestClient(make(deploy, rate_limit_per_min=5), raise_server_exceptions=False)
     codes = [c.get("/api/health").status_code for _ in range(7)]

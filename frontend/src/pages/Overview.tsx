@@ -1,4 +1,5 @@
-import { Activity, FileWarning, GitBranch, Radar, Siren } from "lucide-react";
+import { BlastAccountPicker } from "../components/BlastAccountPicker";
+import { Activity, FileWarning, GitBranch, Siren } from "lucide-react";
 import { ActivityTimeline } from "../components/Charts";
 import { EntityLink, useInspector } from "../components/Inspector";
 import { PathChain } from "../components/PathChain";
@@ -66,10 +67,10 @@ export function Overview() {
                     <GitBranch size={14} /> Explore attack paths
                   </Button>
                 )}
-                {top.identities[0] && <Button onClick={() => go("blast", { entity: top.identities[0] })}><Radar size={14} /> Blast radius of {top.identities[0].split(":")[1]}</Button>}
               </div>
             </div>
           )}
+          <div className="mt-3 max-w-xs"><BlastAccountPicker onChange={(entity) => go("blast", { entity })} /></div>
         </Panel>
 
         <Panel title="Investigation queue" bodyClass="p-0">

@@ -61,6 +61,7 @@ export const api = {
     fd.append("mode", mode);
     return call<{ files: FileSummary[] }>("/api/datasets/upload", { method: "POST", body: fd });
   },
+  accounts: () => call<string[]>("/api/accounts"),
   entities: (type?: string, q?: string) => {
     const p = new URLSearchParams();
     if (type) p.set("type", type);
