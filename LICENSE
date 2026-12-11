@@ -1,21 +1,25 @@
-MIT License
+PROPRIETARY LICENSE - ALL RIGHTS RESERVED
 
-Copyright (c) 2026 The AttackGraph Lens team
+Copyright © 2026 Sameer Saawan. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## 1. ORIGINAL WORK AND AUTHORSHIP
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Sameer Saawan is the original author and copyright holder of the independently created work contained in this repository, including its original source code, software implementation, system architecture documentation, network-flow analysis pipeline, behavioural threat-detection implementation, machine-learning integration, technical documentation, diagrams, configurations, and other original project materials.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+## 2. RESTRICTIONS ON USE
+
+Unless expressly authorized in writing by Sameer Saawan, no license or permission is granted to reproduce, redistribute, modify, publish, sublicense, incorporate into another project, or commercially exploit the original copyrighted materials in this repository, except as permitted by applicable law.
+
+## 3. PUBLIC AVAILABILITY
+
+Public access to this repository does not constitute a general license to reuse its original copyrighted materials. All rights not expressly granted are reserved by the relevant rights holder.
+
+## 4. THIRD-PARTY MATERIALS
+
+Third-party libraries, dependencies, datasets, tools, and other materials, if present, remain subject to their respective licenses and ownership rights. This notice does not claim ownership of third-party intellectual property.
+
+## 5. PERMISSIONS
+
+Requests for authorization to use the original work should be directed to Sameer Saawan.
+
+All rights reserved.
